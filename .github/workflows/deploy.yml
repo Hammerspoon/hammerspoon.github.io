@@ -36,11 +36,6 @@ concurrency:
   group: pages-${{ github.event_name == 'pull_request' && github.ref || 'deploy' }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
-# GitHub Pages sites may be no larger than 1 GB. When the built site is
-# over this many MiB, the size-alert job opens an issue in Hammerspoon2.
-env:
-  SIZE_ALERT_MIB: ${{ inputs.size_alert_mib || 900 }}
-
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -48,6 +43,7 @@ jobs:
       site_mib: ${{ steps.size.outputs.site_mib }}
       hs2_mib: ${{ steps.size.outputs.hs2_mib }}
       docs_mib: ${{ steps.size.outputs.docs_mib }}
+      threshold_mib: ${{ steps.size.outputs.threshold_mib }}
       over_limit: ${{ steps.size.outputs.over_limit }}
 
     steps:
@@ -77,7 +73,17 @@ jobs:
 
       - name: Check site size
         id: size
+        env:
+          # Only manual runs set this; everything else uses the default below.
+          SIZE_ALERT_INPUT: ${{ inputs.size_alert_mib }}
         run: |
+          # GitHub Pages sites may be no larger than 1 GB. Over this many MiB,
+          # the size-alert job opens an issue in Hammerspoon2.
+          SIZE_ALERT_MIB=${SIZE_ALERT_INPUT:-900}
+          if ! [[ "$SIZE_ALERT_MIB" =~ ^[0-9]+$ ]]; then
+            echo "::error::size_alert_mib must be a whole number of MiB, not '${SIZE_ALERT_MIB}'"
+            exit 1
+          fi
           # Separate du calls: in one call, du skips _site/2 after counting _site.
           site_mib=$(du -sm _site | cut -f1)
           hs2_mib=$(du -sm _site/2 | cut -f1)
@@ -87,6 +93,7 @@ jobs:
             echo "site_mib=$site_mib"
             echo "hs2_mib=$hs2_mib"
             echo "docs_mib=$docs_mib"
+            echo "threshold_mib=$SIZE_ALERT_MIB"
           } >> "$GITHUB_OUTPUT"
           if [ "$site_mib" -gt "$SIZE_ALERT_MIB" ]; then
             echo "::warning::The site is ${site_mib} MiB, over the ${SIZE_ALERT_MIB} MiB alert threshold (GitHub Pages' limit is 1 GB)"
@@ -144,6 +151,7 @@ jobs:
           SITE_MIB: ${{ needs.build.outputs.site_mib }}
           HS2_MIB: ${{ needs.build.outputs.hs2_mib }}
           DOCS_MIB: ${{ needs.build.outputs.docs_mib }}
+          SIZE_ALERT_MIB: ${{ needs.build.outputs.threshold_mib }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           title="www.hammerspoon.org is nearing the GitHub Pages size limit"

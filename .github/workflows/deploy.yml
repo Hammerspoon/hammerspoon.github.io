@@ -17,6 +17,11 @@ on:
   # Build, but don't deploy, pull requests, to check they still build.
   pull_request:
   workflow_dispatch:
+    inputs:
+      size_alert_mib:
+        description: Size in MiB above which to open a size issue in Hammerspoon2 (lower it to test the alert)
+        type: number
+        default: 900
   # Hammerspoon2's publish-docs.yml, after it updates its gh-pages branch.
   repository_dispatch:
     types: [hs2-docs]
@@ -34,6 +39,12 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      site_mib: ${{ steps.size.outputs.site_mib }}
+      hs2_mib: ${{ steps.size.outputs.hs2_mib }}
+      docs_mib: ${{ steps.size.outputs.docs_mib }}
+      threshold_mib: ${{ steps.size.outputs.threshold_mib }}
+      over_limit: ${{ steps.size.outputs.over_limit }}
 
     steps:
       - name: Checkout site
@@ -59,7 +70,37 @@ jobs:
           sudo chown -R "$(id -u):$(id -g)" _site
           rm -rf hs2-gh-pages/.git
           mv hs2-gh-pages _site/2
-          du -sh _site _site/2
+
+      - name: Check site size
+        id: size
+        env:
+          # Only manual runs set this; everything else uses the default below.
+          SIZE_ALERT_INPUT: ${{ inputs.size_alert_mib }}
+        run: |
+          # GitHub Pages sites may be no larger than 1 GB. Over this many MiB,
+          # the size-alert job opens an issue in Hammerspoon2.
+          SIZE_ALERT_MIB=${SIZE_ALERT_INPUT:-900}
+          if ! [[ "$SIZE_ALERT_MIB" =~ ^[0-9]+$ ]]; then
+            echo "::error::size_alert_mib must be a whole number of MiB, not '${SIZE_ALERT_MIB}'"
+            exit 1
+          fi
+          # Separate du calls: in one call, du skips _site/2 after counting _site.
+          site_mib=$(du -sm _site | cut -f1)
+          hs2_mib=$(du -sm _site/2 | cut -f1)
+          docs_mib=$(du -sm _site/docs | cut -f1)
+          echo "Site: ${site_mib} MiB (Hammerspoon 2 at /2/: ${hs2_mib} MiB, v1 docs: ${docs_mib} MiB). Alert threshold: ${SIZE_ALERT_MIB} MiB."
+          {
+            echo "site_mib=$site_mib"
+            echo "hs2_mib=$hs2_mib"
+            echo "docs_mib=$docs_mib"
+            echo "threshold_mib=$SIZE_ALERT_MIB"
+          } >> "$GITHUB_OUTPUT"
+          if [ "$site_mib" -gt "$SIZE_ALERT_MIB" ]; then
+            echo "::warning::The site is ${site_mib} MiB, over the ${SIZE_ALERT_MIB} MiB alert threshold (GitHub Pages' limit is 1 GB)"
+            echo "over_limit=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "over_limit=false" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5
@@ -78,3 +119,62 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+
+  # Opens an issue in Hammerspoon2 when the site is over the alert threshold,
+  # unless one is already open. Runs alongside deploy, so it never holds up
+  # or blocks a deployment.
+  #
+  # The token comes from the hs2-website-deployer GitHub App (the one
+  # Hammerspoon2's publish-docs.yml uses to trigger this workflow), which must
+  # be installed on Hammerspoon2 with Issues read and write.
+  size-alert:
+    if: github.event_name != 'pull_request' && needs.build.outputs.over_limit == 'true'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions: {}
+
+    steps:
+      - name: Create a token for Hammerspoon2
+        id: hs2-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.SITE_DEPLOY_APP_CLIENT_ID }}
+          private-key: ${{ secrets.SITE_DEPLOY_APP_PRIVATE_KEY }}
+          owner: Hammerspoon
+          repositories: Hammerspoon2
+          permission-issues: write
+
+      - name: Open a size issue in Hammerspoon2
+        env:
+          GH_TOKEN: ${{ steps.hs2-token.outputs.token }}
+          GH_REPO: Hammerspoon/Hammerspoon2
+          SITE_MIB: ${{ needs.build.outputs.site_mib }}
+          HS2_MIB: ${{ needs.build.outputs.hs2_mib }}
+          DOCS_MIB: ${{ needs.build.outputs.docs_mib }}
+          SIZE_ALERT_MIB: ${{ needs.build.outputs.threshold_mib }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title="www.hammerspoon.org is nearing the GitHub Pages size limit"
+          existing=$(gh issue list --state open --search "in:title \"$title\"" --json number,title \
+            --jq "map(select(.title == \"$title\")) | .[0].number // empty")
+          if [ -n "$existing" ]; then
+            echo "Issue #$existing is already open, not opening another"
+            exit 0
+          fi
+          cat > issue-body.md <<EOF
+          The last website deploy built a ${SITE_MIB} MiB site, over the ${SIZE_ALERT_MIB} MiB alert threshold. GitHub Pages sites may be no larger than 1 GB, and deploys of a larger site will fail.
+
+          | Part | Size |
+          |---|---|
+          | Whole site | ${SITE_MIB} MiB |
+          | Hammerspoon 2 docs and appcast (\`/2/\`, from Hammerspoon2's \`gh-pages\`) | ${HS2_MIB} MiB |
+          | v1 API docs (\`/docs/\`) | ${DOCS_MIB} MiB |
+          | Everything else | $((SITE_MIB - HS2_MIB - DOCS_MIB)) MiB |
+
+          Deploy run: ${RUN_URL}
+
+          See #425 for where the space goes and the options for reclaiming it.
+
+          This issue was opened by \`deploy.yml\` in Hammerspoon/hammerspoon.github.io. It won't open another while this one is open.
+          EOF
+          gh issue create --title "$title" --body-file issue-body.md

@@ -310,7 +310,7 @@
     "type": "Function"
   },
   {
-    "desc": "Easily find ```hs.application``` and ```hs.window``` objects",
+    "desc": "Easily find `hs.application` and `hs.window` objects",
     "name": "hs.appfinder",
     "type": "Module"
   },
@@ -355,7 +355,7 @@
     "type": "Module"
   },
   {
-    "desc": "A table containing UTF8 representations of the defined key glyphs used in Menus for keybaord shortcuts which are presented pictorially rather than as text (arrow keys, return key, etc.)",
+    "desc": "A table containing UTF8 representations of the defined key glyphs used in Menus for keyboard shortcuts which are presented pictorially rather than as text (arrow keys, return key, etc.)",
     "module": "hs.application",
     "name": "menuGlyphs",
     "type": "Variable"
@@ -415,6 +415,18 @@
     "type": "Function"
   },
   {
+    "desc": "Gets a list of all the localizations contained in the bundle.",
+    "module": "hs.application",
+    "name": "localizationsForBundleID",
+    "type": "Function"
+  },
+  {
+    "desc": "Gets a list of all the localizations contained in the bundle.",
+    "module": "hs.application",
+    "name": "localizationsForBundlePath",
+    "type": "Function"
+  },
+  {
     "desc": "Gets the name of an application from its bundle identifier",
     "module": "hs.application",
     "name": "nameForBundleID",
@@ -424,6 +436,18 @@
     "desc": "Gets the filesystem path of an application from its bundle identifier",
     "module": "hs.application",
     "name": "pathForBundleID",
+    "type": "Function"
+  },
+  {
+    "desc": "Gets an ordered list of preferred localizations contained in a bundle",
+    "module": "hs.application",
+    "name": "preferredLocalizationsForBundleID",
+    "type": "Function"
+  },
+  {
+    "desc": "Gets an ordered list of preferred localizations contained in a bundle",
+    "module": "hs.application",
+    "name": "preferredLocalizationsForBundlePath",
     "type": "Function"
   },
   {
@@ -785,13 +809,19 @@
     "type": "Method"
   },
   {
-    "desc": "Determins if an audio device is an input device",
+    "desc": "Check if the audio device is in use",
+    "module": "hs.audiodevice",
+    "name": "inUse",
+    "type": "Method"
+  },
+  {
+    "desc": "Determines if an audio device is an input device",
     "module": "hs.audiodevice",
     "name": "isInputDevice",
     "type": "Method"
   },
   {
-    "desc": "Determins if an audio device is an output device",
+    "desc": "Determines if an audio device is an output device",
     "module": "hs.audiodevice",
     "name": "isOutputDevice",
     "type": "Method"
@@ -881,6 +911,12 @@
     "type": "Method"
   },
   {
+    "desc": "Set the play through (low latency/direct monitoring) state of the audio device",
+    "module": "hs.audiodevice",
+    "name": "setThru",
+    "type": "Method"
+  },
+  {
     "desc": "Set the volume of this audio device",
     "module": "hs.audiodevice",
     "name": "setVolume",
@@ -896,6 +932,12 @@
     "desc": "Determines whether an audio device supports output data sources",
     "module": "hs.audiodevice",
     "name": "supportsOutputDataSources",
+    "type": "Method"
+  },
+  {
+    "desc": "Get the play through (low latency/direct monitoring) state of the audio device",
+    "module": "hs.audiodevice",
+    "name": "thru",
     "type": "Method"
   },
   {
@@ -1106,13 +1148,13 @@
     "type": "Method"
   },
   {
-    "desc": "If the element referes to an application, return an `hs.application` object for the element.",
+    "desc": "If the element refers to an application, return an `hs.application` object for the element.",
     "module": "hs.axuielement",
     "name": "asHSApplication",
     "type": "Method"
   },
   {
-    "desc": "If the element referes to a window, return an `hs.window` object for the element.",
+    "desc": "If the element refers to a window, return an `hs.window` object for the element.",
     "module": "hs.axuielement",
     "name": "asHSWindow",
     "type": "Method"
@@ -1139,6 +1181,12 @@
     "desc": "Captures all of the available information for the accessibility object and its descendants and returns it in a table for inspection.",
     "module": "hs.axuielement",
     "name": "buildTree",
+    "type": "Method"
+  },
+  {
+    "desc": "Returns a table containing only those immediate children of the element that perform the specified role.",
+    "module": "hs.axuielement",
+    "name": "childrenWithRole",
     "type": "Method"
   },
   {
@@ -1284,7 +1332,7 @@
     "type": "Constructor"
   },
   {
-    "desc": "Registers the specified notification for the specified accesibility element with the observer.",
+    "desc": "Registers the specified notification for the specified accessibility element with the observer.",
     "module": "hs.axuielement.observer",
     "name": "addWatcher",
     "type": "Method"
@@ -1348,9 +1396,33 @@
     "type": "Module"
   },
   {
+    "desc": "Returns a table containing all of the details concerning the Mac's powersource(s).",
+    "module": "hs.battery",
+    "name": "_report",
+    "type": "Function"
+  },
+  {
+    "desc": "Returns the serial number of the attached power supply, if present",
+    "module": "hs.battery",
+    "name": "adapterSerialNumber",
+    "type": "Function"
+  },
+  {
     "desc": "Returns the amount of current flowing through the battery, in mAh",
     "module": "hs.battery",
     "name": "amperage",
+    "type": "Function"
+  },
+  {
+    "desc": "Returns the serial number of the battery, if present",
+    "module": "hs.battery",
+    "name": "batterySerialNumber",
+    "type": "Function"
+  },
+  {
+    "desc": "Returns the type of battery present, or nil if there is no battery",
+    "module": "hs.battery",
+    "name": "batteryType",
     "type": "Function"
   },
   {
@@ -1420,7 +1492,7 @@
     "type": "Function"
   },
   {
-    "desc": "Returns information about non-PSU batteries (e.g. bluetooth accessories)",
+    "desc": "Returns information about non-PSU batteries (e.g. Bluetooth accessories)",
     "module": "hs.battery",
     "name": "otherBatteryInfo",
     "type": "Function"
@@ -1432,27 +1504,21 @@
     "type": "Function"
   },
   {
-    "desc": "Returns current source of power",
+    "desc": "Returns the current source providing power",
     "module": "hs.battery",
     "name": "powerSource",
+    "type": "Function"
+  },
+  {
+    "desc": "Returns current power source type",
+    "module": "hs.battery",
+    "name": "powerSourceType",
     "type": "Function"
   },
   {
     "desc": "Returns information about Bluetooth devices using Apple Private APIs",
     "module": "hs.battery",
     "name": "privateBluetoothBatteryInfo",
-    "type": "Function"
-  },
-  {
-    "desc": "Returns the serial number of the attached power supply, if present",
-    "module": "hs.battery",
-    "name": "psuSerial",
-    "type": "Function"
-  },
-  {
-    "desc": "Returns the serial string of the attached power supply, if present",
-    "module": "hs.battery",
-    "name": "psuSerialString",
     "type": "Function"
   },
   {
@@ -1471,6 +1537,12 @@
     "desc": "Returns the current voltage of the battery in mV",
     "module": "hs.battery",
     "name": "voltage",
+    "type": "Function"
+  },
+  {
+    "desc": "Returns a string specifying the current battery warning state.",
+    "module": "hs.battery",
+    "name": "warningLevel",
     "type": "Function"
   },
   {
@@ -1526,7 +1598,7 @@
     "type": "Constructor"
   },
   {
-    "desc": "Return a list of zero-conf and bonjour domains visibile to the users computer.",
+    "desc": "Return a list of zero-conf and bonjour domains visible to the users computer.",
     "module": "hs.bonjour",
     "name": "findBrowsableDomains",
     "type": "Method"
@@ -1858,6 +1930,89 @@
     "type": "Method"
   },
   {
+    "desc": "Inspect the system's camera devices",
+    "name": "hs.camera",
+    "type": "Module"
+  },
+  {
+    "desc": "Get all the cameras known to the system",
+    "module": "hs.camera",
+    "name": "allCameras",
+    "type": "Function"
+  },
+  {
+    "desc": "Checks if the camera devices watcher is running",
+    "module": "hs.camera",
+    "name": "isWatcherRunning",
+    "type": "Function"
+  },
+  {
+    "desc": "Sets/clears the callback function for the camera devices watcher",
+    "module": "hs.camera",
+    "name": "setWatcherCallback",
+    "type": "Function"
+  },
+  {
+    "desc": "Starts the camera devices watcher",
+    "module": "hs.camera",
+    "name": "startWatcher",
+    "type": "Function"
+  },
+  {
+    "desc": "Stops the camera devices watcher",
+    "module": "hs.camera",
+    "name": "stopWatcher",
+    "type": "Function"
+  },
+  {
+    "desc": "Get the raw connection ID of the camera",
+    "module": "hs.camera",
+    "name": "connectionID",
+    "type": "Method"
+  },
+  {
+    "desc": "Get the usage status of the camera",
+    "module": "hs.camera",
+    "name": "isInUse",
+    "type": "Method"
+  },
+  {
+    "desc": "Checks if the property watcher on a camera object is running",
+    "module": "hs.camera",
+    "name": "isPropertyWatcherRunning",
+    "type": "Method"
+  },
+  {
+    "desc": "Get the name of the camera",
+    "module": "hs.camera",
+    "name": "name",
+    "type": "Method"
+  },
+  {
+    "desc": "Sets or clears a callback for when the properties of an hs.camera object change",
+    "module": "hs.camera",
+    "name": "setPropertyWatcherCallback",
+    "type": "Method"
+  },
+  {
+    "desc": "Starts the property watcher on a camera",
+    "module": "hs.camera",
+    "name": "startPropertyWatcher",
+    "type": "Method"
+  },
+  {
+    "desc": "Stops the property watcher on a camera",
+    "module": "hs.camera",
+    "name": "stopPropertyWatcher",
+    "type": "Method"
+  },
+  {
+    "desc": "Get the UID of the camera",
+    "module": "hs.camera",
+    "name": "uid",
+    "type": "Method"
+  },
+  {
     "desc": "A different approach to drawing in Hammerspoon",
     "name": "hs.canvas",
     "type": "Module"
@@ -1899,7 +2054,7 @@
     "type": "Function"
   },
   {
-    "desc": "Get or set whether or not canvas objects use a custom accessibility subrole for the contaning system window.",
+    "desc": "Get or set whether or not canvas objects use a custom accessibility subrole for the containing system window.",
     "module": "hs.canvas",
     "name": "useCustomAccessibilitySubrole",
     "type": "Function"
@@ -2275,6 +2430,12 @@
     "type": "Method"
   },
   {
+    "desc": "Gets/Sets whether the chooser should run the callback on a query when it does not match any on the list",
+    "module": "hs.chooser",
+    "name": "enableDefaultForQuery",
+    "type": "Method"
+  },
+  {
     "desc": "Sets the foreground color of the chooser",
     "module": "hs.chooser",
     "name": "fgColor",
@@ -2466,7 +2627,7 @@
     "type": "Function"
   },
   {
-    "desc": "Get the Hammerspoon console history as an array.",
+    "desc": "Get the Hammerspoon console command history as an array.",
     "module": "hs.console",
     "name": "getHistory",
     "type": "Function"
@@ -2490,6 +2651,12 @@
     "type": "Function"
   },
   {
+    "desc": "Get or set the max length of the Hammerspoon console's scrollback history.",
+    "module": "hs.console",
+    "name": "maxOutputHistory",
+    "type": "Function"
+  },
+  {
     "desc": "Get or set the color for the background of the Hammerspoon Console's output view.",
     "module": "hs.console",
     "name": "outputBackgroundColor",
@@ -2508,7 +2675,7 @@
     "type": "Function"
   },
   {
-    "desc": "Set the Hammerspoon console history to the items specified in the given array.",
+    "desc": "Set the Hammerspoon console command history to the items specified in the given array.",
     "module": "hs.console",
     "name": "setHistory",
     "type": "Function"
@@ -2561,7 +2728,7 @@
     "type": "Function"
   },
   {
-    "desc": "Sets a key/value pair in any Sentry crash dump generated by this Hamerspoon session",
+    "desc": "Sets a key/value pair in any Sentry crash dump generated by this Hammerspoon session",
     "module": "hs.crash",
     "name": "crashKV",
     "type": "Function"
@@ -2792,7 +2959,7 @@
     "type": "Function"
   },
   {
-    "desc": "Set or display whether or not the callback should be continiously updated when a user drags a color slider or control.",
+    "desc": "Set or display whether or not the callback should be continuously updated when a user drags a color slider or control.",
     "module": "hs.dialog.color",
     "name": "continuous",
     "type": "Function"
@@ -2868,7 +3035,7 @@
     "type": "Function"
   },
   {
-    "desc": "Locates all installed Spoon documentation files and and marks them for loading the next time the [hs.doc.help](#help) function is invoked.",
+    "desc": "Locates all installed Spoon documentation files and marks them for loading the next time the [hs.doc.help](#help) function is invoked.",
     "module": "hs.doc",
     "name": "preloadSpoonDocs",
     "type": "Function"
@@ -3020,7 +3187,7 @@
     "type": "Function"
   },
   {
-    "desc": "Get or set a canvas object to be displayed as the Hamemrspoon dock icon",
+    "desc": "Get or set a canvas object to be displayed as the Hammerspoon dock icon",
     "module": "hs.dockicon",
     "name": "tileCanvas",
     "type": "Function"
@@ -3397,7 +3564,7 @@
     "type": "Method"
   },
   {
-    "desc": "Provides ccess to the system color lists and a wider variety of ways to represent color within Hammerspoon.",
+    "desc": "Provides access to the system color lists and a wider variety of ways to represent color within Hammerspoon.",
     "name": "hs.drawing.color",
     "type": "Module"
   },
@@ -3450,7 +3617,7 @@
     "type": "Function"
   },
   {
-    "desc": "Tap into input events (mouse, keyboard, trackpad) for observation and possibly overriding them",
+    "desc": "Tap into input events (mouse, keyboard, trackpad) for observation and possibly overriding them.",
     "name": "hs.eventtap",
     "type": "Module"
   },
@@ -3557,7 +3724,7 @@
     "type": "Method"
   },
   {
-    "desc": "Create, modify and inspect events for `hs.eventtap`",
+    "desc": "Create, modify and inspect events for `hs.eventtap`.",
     "name": "hs.eventtap.event",
     "type": "Module"
   },
@@ -3676,7 +3843,7 @@
     "type": "Method"
   },
   {
-    "desc": "Returns a table contining more information about some touch related events.",
+    "desc": "Returns a table containing more information about some touch related events.",
     "module": "hs.eventtap.event",
     "name": "getTouchDetails",
     "type": "Method"
@@ -3931,6 +4098,12 @@
     "type": "Module"
   },
   {
+    "desc": "A table containing the default list of patterns to ignore when using the [hs.fs.fileListForPath](#fileListForPath).",
+    "module": "hs.fs",
+    "name": "defaultPathListExcludes",
+    "type": "Variable"
+  },
+  {
     "desc": "Gets the attributes of a file",
     "module": "hs.fs",
     "name": "attributes",
@@ -3958,6 +4131,12 @@
     "desc": "Returns the display name of the file or directory at a specified path.",
     "module": "hs.fs",
     "name": "displayName",
+    "type": "Function"
+  },
+  {
+    "desc": "Returns a table containing the paths to all of the files located at the specified path.",
+    "module": "hs.fs",
+    "name": "fileListForPath",
     "type": "Function"
   },
   {
@@ -4575,57 +4754,141 @@
     "type": "Function"
   },
   {
-    "desc": "Various hashing algorithms",
+    "desc": "This module provides various hashing algorithms for use within Hammerspoon.",
     "name": "hs.hash",
     "type": "Module"
+  },
+  {
+    "desc": "Calculates a binary MD5 hash",
+    "module": "hs.hash",
+    "name": "bMD5",
+    "type": "Deprecated"
+  },
+  {
+    "desc": "Calculates a binary SHA1 hash",
+    "module": "hs.hash",
+    "name": "bSHA1",
+    "type": "Deprecated"
+  },
+  {
+    "desc": "Calculates a binary SHA256 hash",
+    "module": "hs.hash",
+    "name": "bSHA256",
+    "type": "Deprecated"
+  },
+  {
+    "desc": "Calculates a binary SHA512 hash",
+    "module": "hs.hash",
+    "name": "bSHA512",
+    "type": "Deprecated"
   },
   {
     "desc": "Calculates an HMAC using a key and an MD5 hash",
     "module": "hs.hash",
     "name": "hmacMD5",
-    "type": "Function"
+    "type": "Deprecated"
   },
   {
     "desc": "Calculates an HMAC using a key and a SHA1 hash",
     "module": "hs.hash",
     "name": "hmacSHA1",
-    "type": "Function"
+    "type": "Deprecated"
   },
   {
     "desc": "Calculates an HMAC using a key and a SHA256 hash",
     "module": "hs.hash",
     "name": "hmacSHA256",
-    "type": "Function"
+    "type": "Deprecated"
   },
   {
     "desc": "Calculates an HMAC using a key and a SHA512 hash",
     "module": "hs.hash",
     "name": "hmacSHA512",
-    "type": "Function"
+    "type": "Deprecated"
   },
   {
     "desc": "Calculates an MD5 hash",
     "module": "hs.hash",
     "name": "MD5",
-    "type": "Function"
+    "type": "Deprecated"
   },
   {
     "desc": "Calculates an SHA1 hash",
     "module": "hs.hash",
     "name": "SHA1",
-    "type": "Function"
+    "type": "Deprecated"
   },
   {
     "desc": "Calculates an SHA256 hash",
     "module": "hs.hash",
     "name": "SHA256",
-    "type": "Function"
+    "type": "Deprecated"
   },
   {
     "desc": "Calculates an SHA512 hash",
     "module": "hs.hash",
     "name": "SHA512",
+    "type": "Deprecated"
+  },
+  {
+    "desc": "A tale containing the names of the hashing algorithms supported by this module.",
+    "module": "hs.hash",
+    "name": "types",
+    "type": "Constant"
+  },
+  {
+    "desc": "Converts a string containing a binary hash value to its equivalent hexadecimal digits.",
+    "module": "hs.hash",
+    "name": "convertBinaryHashToHex",
     "type": "Function"
+  },
+  {
+    "desc": "Converts a string containing a hash value as a string of hexadecimal digits into its binary equivalent.",
+    "module": "hs.hash",
+    "name": "convertHexHashToBinary",
+    "type": "Function"
+  },
+  {
+    "desc": "Calculates the specified hash value for the file at the given path.",
+    "module": "hs.hash",
+    "name": "forFile",
+    "type": "Function"
+  },
+  {
+    "desc": "Creates a new context for the specified hash function.",
+    "module": "hs.hash",
+    "name": "new",
+    "type": "Constructor"
+  },
+  {
+    "desc": "Adds the provided data to the input of the hash function currently in progress for the hashObject.",
+    "module": "hs.hash",
+    "name": "append",
+    "type": "Method"
+  },
+  {
+    "desc": "Adds the contents of the file at the specified path to the input of the hash function currently in progress for the hashObject.",
+    "module": "hs.hash",
+    "name": "appendFile",
+    "type": "Method"
+  },
+  {
+    "desc": "Finalizes the hash and computes the resulting value.",
+    "module": "hs.hash",
+    "name": "finish",
+    "type": "Method"
+  },
+  {
+    "desc": "Returns the name of the hash type the object refers to",
+    "module": "hs.hash",
+    "name": "type",
+    "type": "Method"
+  },
+  {
+    "desc": "Returns the value of a completed hash, or nil if it is still in progress.",
+    "module": "hs.hash",
+    "name": "value",
+    "type": "Method"
   },
   {
     "desc": "HID interface for Hammerspoon, controls and queries caps lock state",
@@ -4667,7 +4930,7 @@
     "type": "Module"
   },
   {
-    "desc": "A fully specified family-face name, preferrably the PostScript name, such as Helvetica-BoldOblique or Times-Roman. (The Font Book app displays PostScript names of fonts in the Font Info panel.)",
+    "desc": "A fully specified family-face name, preferably the PostScript name, such as Helvetica-BoldOblique or Times-Roman. (The Font Book app displays PostScript names of fonts in the Font Info panel.)",
     "module": "hs.hints",
     "name": "fontName",
     "type": "Variable"
@@ -4940,6 +5203,18 @@
     "type": "Method"
   },
   {
+    "desc": "Gets the log level of the hotkey logger instance",
+    "module": "hs.hotkey",
+    "name": "getLogLevel",
+    "type": "Method"
+  },
+  {
+    "desc": "Sets the log level of the hotkey logger instance",
+    "module": "hs.hotkey",
+    "name": "setLogLevel",
+    "type": "Method"
+  },
+  {
     "desc": "Create/manage modal keyboard shortcut environments",
     "name": "hs.hotkey.modal",
     "type": "Module"
@@ -5010,6 +5285,12 @@
     "type": "Function"
   },
   {
+    "desc": "Sends an HTTP PUT request asynchronously",
+    "module": "hs.http",
+    "name": "asyncPut",
+    "type": "Function"
+  },
+  {
     "desc": "Convert all recognized HTML Entities in the `inString` to appropriate UTF8 byte sequences and returns the converted text.",
     "module": "hs.http",
     "name": "convertHtmlEntities",
@@ -5043,6 +5324,12 @@
     "desc": "Sends an HTTP POST request to a URL",
     "module": "hs.http",
     "name": "post",
+    "type": "Function"
+  },
+  {
+    "desc": "Sends an HTTP PUT request to a URL",
+    "module": "hs.http",
+    "name": "put",
     "type": "Function"
   },
   {
@@ -5200,7 +5487,7 @@
     "type": "Function"
   },
   {
-    "desc": "Parse the specified URL into it's constituant parts.",
+    "desc": "Parse the specified URL into its constituent parts.",
     "module": "hs.httpserver.hsminweb",
     "name": "urlParts",
     "type": "Function"
@@ -5439,13 +5726,13 @@
     "type": "Function"
   },
   {
-    "desc": "Returns a string with the value of the CGI environment variable correspoding to varname.",
+    "desc": "Returns a string with the value of the CGI environment variable corresponding to varname.",
     "module": "hs.httpserver.hsminweb.cgilua",
     "name": "servervariable",
     "type": "Function"
   },
   {
-    "desc": "Returns two strings with the \"first directory\" and the \"remaining paht\" of the given path string splitted on the first separator (\"/\" or \"\\\").",
+    "desc": "Returns two strings with the \"first directory\" and the \"remaining path\" of the given path string splitted on the first separator (\"/\" or \"\\\").",
     "module": "hs.httpserver.hsminweb.cgilua",
     "name": "splitfirst",
     "type": "Function"
@@ -5598,6 +5885,12 @@
     "type": "Constructor"
   },
   {
+    "desc": "Creates a new bitmap representation of the image and returns it as a new hs.image object",
+    "module": "hs.image",
+    "name": "bitmapRepresentation",
+    "type": "Method"
+  },
+  {
     "desc": "Reads the color of the pixel at the specified location.",
     "module": "hs.image",
     "name": "colorAt",
@@ -5646,7 +5939,7 @@
     "type": "Method"
   },
   {
-    "desc": "Get or set the size of the image represented byt he hs.image object.",
+    "desc": "Get or set the size of the image represented by the hs.image object.",
     "module": "hs.image",
     "name": "size",
     "type": "Method"
@@ -5655,6 +5948,12 @@
     "desc": "Get or set whether the image is considered a template image.",
     "module": "hs.image",
     "name": "template",
+    "type": "Method"
+  },
+  {
+    "desc": "Converts an image to an ASCII representation of the image in the form of a string.",
+    "module": "hs.image",
+    "name": "toASCII",
     "type": "Method"
   },
   {
@@ -6172,7 +6471,7 @@
     "type": "Function"
   },
   {
-    "desc": "Create a new location object which can receive callbacks independant of other Hammerspoon use of Location Services.",
+    "desc": "Create a new location object which can receive callbacks independent of other Hammerspoon use of Location Services.",
     "module": "hs.location",
     "name": "new",
     "type": "Constructor"
@@ -6427,7 +6726,7 @@
     "type": "Function"
   },
   {
-    "desc": "Returns a random integer between the start and end paramters",
+    "desc": "Returns a random integer between the start and end parameters",
     "module": "hs.math",
     "name": "randomFromRange",
     "type": "Function"
@@ -6438,9 +6737,9 @@
     "type": "Module"
   },
   {
-    "desc": "Pre-defined list of priority levels which can be used for positioning menubar items.",
+    "desc": "Pre-defined list of image positions for a menubar item",
     "module": "hs.menubar",
-    "name": "priorities",
+    "name": "imagePositions",
     "type": "Constant"
   },
   {
@@ -6450,10 +6749,10 @@
     "type": "Constructor"
   },
   {
-    "desc": "Creates a new menu bar item object with the specified priority",
+    "desc": "Get or set the autosave name of the menubar. By defining an autosave name, macOS can restore the menubar position after reloads.",
     "module": "hs.menubar",
-    "name": "newWithPriority",
-    "type": "Constructor"
+    "name": "autosaveName",
+    "type": "Method"
   },
   {
     "desc": "Removes the menubar item from the menubar and destroys it",
@@ -6474,6 +6773,12 @@
     "type": "Method"
   },
   {
+    "desc": "Get or set the position of a menubar image relative to its text title",
+    "module": "hs.menubar",
+    "name": "imagePosition",
+    "type": "Method"
+  },
+  {
     "desc": "Returns a boolean indicating whether or not the specified menu is currently in the OS X menubar.",
     "module": "hs.menubar",
     "name": "isInMenuBar",
@@ -6483,12 +6788,6 @@
     "desc": "Display a menubaritem as a pop up menu at the specified screen point.",
     "module": "hs.menubar",
     "name": "popupMenu",
-    "type": "Method"
-  },
-  {
-    "desc": "Get or set a menubar item's priority",
-    "module": "hs.menubar",
-    "name": "priority",
     "type": "Method"
   },
   {
@@ -6769,6 +7068,12 @@
     "type": "Function"
   },
   {
+    "desc": "Gets the identifier of the current mouse cursor type.",
+    "module": "hs.mouse",
+    "name": "currentCursorType",
+    "type": "Function"
+  },
+  {
     "desc": "Returns a table containing the current mouse buttons being pressed *at this instant*.",
     "module": "hs.mouse",
     "name": "getButtons",
@@ -6793,7 +7098,7 @@
     "type": "Function"
   },
   {
-    "desc": "Gets the system-wide direction of scolling",
+    "desc": "Gets the system-wide direction of scrolling",
     "module": "hs.mouse",
     "name": "scrollDirection",
     "type": "Function"
@@ -6805,7 +7110,7 @@
     "type": "Function"
   },
   {
-    "desc": "Gets/Sets the current system mouse tracking speed setting",
+    "desc": "Gets/Sets the current system mouse or trackpad tracking speed setting",
     "module": "hs.mouse",
     "name": "trackingSpeed",
     "type": "Function"
@@ -6857,7 +7162,7 @@
     "type": "Constructor"
   },
   {
-    "desc": "Returns the name of the computeras specified in the Sharing Preferences, and its string encoding",
+    "desc": "Returns the name of the computer as specified in the Sharing Preferences, and its string encoding",
     "module": "hs.network.configuration",
     "name": "computerName",
     "type": "Method"
@@ -7053,7 +7358,7 @@
     "type": "Method"
   },
   {
-    "desc": "Set or remoce the callback function for the pingObject.",
+    "desc": "Set or remove the callback function for the pingObject.",
     "module": "hs.network.ping",
     "name": "setCallback",
     "type": "Method"
@@ -7527,7 +7832,7 @@
     "type": "Function"
   },
   {
-    "desc": "Invokes callback when the specified pasteoard has changed or the timeout is reached.",
+    "desc": "Invokes callback when the specified pasteboard has changed or the timeout is reached.",
     "module": "hs.pasteboard",
     "name": "callbackWhenChanged",
     "type": "Function"
@@ -7746,7 +8051,7 @@
     "type": "Function"
   },
   {
-    "desc": "Interpretes a property list file within a string into a table.",
+    "desc": "Interprets a property list file within a string into a table.",
     "module": "hs.plist",
     "name": "readString",
     "type": "Function"
@@ -7758,10 +8063,135 @@
     "type": "Function"
   },
   {
-    "desc": "Interpretes a property list file within a string into a table.",
+    "desc": "Interprets a property list file within a string into a table.",
     "module": "hs.plist",
     "name": "writeString",
     "type": "Function"
+  },
+  {
+    "desc": "Razer device support.",
+    "name": "hs.razer",
+    "type": "Module"
+  },
+  {
+    "desc": "Sets/clears a callback for reacting to device discovery events",
+    "module": "hs.razer",
+    "name": "discoveryCallback",
+    "type": "Function"
+  },
+  {
+    "desc": "Gets an hs.razer object for the specified device",
+    "module": "hs.razer",
+    "name": "getDevice",
+    "type": "Function"
+  },
+  {
+    "desc": "Initialises the Razer driver and sets a discovery callback.",
+    "module": "hs.razer",
+    "name": "init",
+    "type": "Function"
+  },
+  {
+    "desc": "Gets the number of Razer devices connected",
+    "module": "hs.razer",
+    "name": "numDevices",
+    "type": "Function"
+  },
+  {
+    "desc": "Runs some basic unit tests when a Razer Tartarus V2 is connected.",
+    "module": "hs.razer",
+    "name": "unitTests",
+    "type": "Function"
+  },
+  {
+    "desc": "Changes the keyboard backlights to the breath mode.",
+    "module": "hs.razer",
+    "name": "backlightsBreathing",
+    "type": "Method"
+  },
+  {
+    "desc": "Changes the keyboard backlights to custom colours.",
+    "module": "hs.razer",
+    "name": "backlightsCustom",
+    "type": "Method"
+  },
+  {
+    "desc": "Turns all the keyboard backlights off.",
+    "module": "hs.razer",
+    "name": "backlightsOff",
+    "type": "Method"
+  },
+  {
+    "desc": "Changes the keyboard backlights to the reactive mode.",
+    "module": "hs.razer",
+    "name": "backlightsReactive",
+    "type": "Method"
+  },
+  {
+    "desc": "Changes the keyboard backlights to the spectrum mode.",
+    "module": "hs.razer",
+    "name": "backlightsSpectrum",
+    "type": "Method"
+  },
+  {
+    "desc": "Changes the keyboard backlights to the Starlight mode.",
+    "module": "hs.razer",
+    "name": "backlightsStarlight",
+    "type": "Method"
+  },
+  {
+    "desc": "Changes the keyboard backlights to a single static color.",
+    "module": "hs.razer",
+    "name": "backlightsStatic",
+    "type": "Method"
+  },
+  {
+    "desc": "Changes the keyboard backlights to the wave mode.",
+    "module": "hs.razer",
+    "name": "backlightsWave",
+    "type": "Method"
+  },
+  {
+    "desc": "Gets or sets the blue status light.",
+    "module": "hs.razer",
+    "name": "blueStatusLight",
+    "type": "Method"
+  },
+  {
+    "desc": "Gets or sets the brightness of a Razer keyboard.",
+    "module": "hs.razer",
+    "name": "brightness",
+    "type": "Method"
+  },
+  {
+    "desc": "Sets or removes a callback function for the `hs.razer` object.",
+    "module": "hs.razer",
+    "name": "callback",
+    "type": "Method"
+  },
+  {
+    "desc": "Allows you to remap the default Keyboard Layout on a Razer device so that the buttons no longer trigger their factory default actions, or restore the default keyboard layout.",
+    "module": "hs.razer",
+    "name": "defaultKeyboardLayout",
+    "type": "Method"
+  },
+  {
+    "desc": "Gets or sets the green status light.",
+    "module": "hs.razer",
+    "name": "greenStatusLight",
+    "type": "Method"
+  },
+  {
+    "desc": "Returns the human readable device name of the Razer device.",
+    "module": "hs.razer",
+    "name": "name",
+    "type": "Method"
+  },
+  {
+    "desc": "Gets or sets the orange status light.",
+    "module": "hs.razer",
+    "name": "orangeStatusLight",
+    "type": "Method"
   },
   {
     "desc": "Inverts and/or lowers the color temperature of the screen(s) on a schedule, for a more pleasant experience at night",
@@ -7933,6 +8363,12 @@
     "desc": "Gets the current whitepoint and blackpoint of the screen",
     "module": "hs.screen",
     "name": "getGamma",
+    "type": "Method"
+  },
+  {
+    "desc": "Gets a table of information about an `hs.screen` object",
+    "module": "hs.screen",
+    "name": "getInfo",
     "type": "Method"
   },
   {
@@ -8186,6 +8622,12 @@
     "type": "Method"
   },
   {
+    "desc": "Gets or sets the state of the serial port's DTR (Data Terminal Ready) pin.",
+    "module": "hs.serial",
+    "name": "dtr",
+    "type": "Method"
+  },
+  {
     "desc": "Gets whether or not a serial port is open.",
     "module": "hs.serial",
     "name": "isOpen",
@@ -8213,6 +8655,12 @@
     "desc": "Returns the path of a `hs.serial` object.",
     "module": "hs.serial",
     "name": "path",
+    "type": "Method"
+  },
+  {
+    "desc": "Gets or sets the state of the serial port's RTS (Request to Send) pin.",
+    "module": "hs.serial",
+    "name": "rts",
     "type": "Method"
   },
   {
@@ -8418,72 +8866,89 @@
     "type": "Method"
   },
   {
-    "desc": "Talk to custom protocols using asynchronous TCP sockets",
+    "desc": "List and run shortcuts from the Shortcuts app",
+    "name": "hs.shortcuts",
+    "type": "Module"
+  },
+  {
+    "desc": "Returns a list of available shortcuts",
+    "module": "hs.shortcuts",
+    "name": "list",
+    "type": "Function"
+  },
+  {
+    "desc": "Execute a Shortcuts shortcut by name",
+    "module": "hs.shortcuts",
+    "name": "run",
+    "type": "Function"
+  },
+  {
+    "desc": "Talk to custom protocols using asynchronous TCP sockets or UNIX file sockets.",
     "name": "hs.socket",
     "type": "Module"
   },
   {
-    "desc": "Timeout for the socket operations, in seconds. New [`hs.socket`](#new) objects will be created with this timeout value, but can individually change it with the [`setTimeout`](#setTimeout) method",
+    "desc": "Timeout for the socket operations, in seconds.",
     "module": "hs.socket",
     "name": "timeout",
     "type": "Variable"
   },
   {
-    "desc": "Parses a binary socket address structure into a readable table",
+    "desc": "Parses a binary socket address structure into a readable table.",
     "module": "hs.socket",
     "name": "parseAddress",
     "type": "Function"
   },
   {
-    "desc": "Creates an unconnected asynchronous TCP socket object",
+    "desc": "Creates an unconnected asynchronous TCP socket object.",
     "module": "hs.socket",
     "name": "new",
     "type": "Constructor"
   },
   {
-    "desc": "Creates and binds an [`hs.socket`](#new) instance to a port or path (Unix domain socket) for listening",
+    "desc": "Creates a TCP socket, and binds it to either a port or path (Unix domain socket) for listening.",
     "module": "hs.socket",
     "name": "server",
     "type": "Constructor"
   },
   {
-    "desc": "Connects an unconnected [`hs.socket`](#new) instance",
+    "desc": "Connects an unconnected socket.",
     "module": "hs.socket",
     "name": "connect",
     "type": "Method"
   },
   {
-    "desc": "Returns the connection status of the [`hs.socket`](#new) instance",
+    "desc": "Returns the connection status of the socket.",
     "module": "hs.socket",
     "name": "connected",
     "type": "Method"
   },
   {
-    "desc": "Returns the number of connections to the socket, which is at most 1 for default (non-listening) sockets",
+    "desc": "Returns the number of connections to the socket.",
     "module": "hs.socket",
     "name": "connections",
     "type": "Method"
   },
   {
-    "desc": "Disconnects the [`hs.socket`](#new) instance, freeing it for reuse",
+    "desc": "Disconnects the socket, freeing it for reuse.",
     "module": "hs.socket",
     "name": "disconnect",
     "type": "Method"
   },
   {
-    "desc": "Returns information on the [`hs.socket`](#new) instance",
+    "desc": "Returns information about the socket.",
     "module": "hs.socket",
     "name": "info",
     "type": "Method"
   },
   {
-    "desc": "Binds an unconnected [`hs.socket`](#new) instance to a port or path (Unix domain socket) for listening",
+    "desc": "Binds an unconnected socket to either a port or path (Unix domain socket) for listening.",
     "module": "hs.socket",
     "name": "listen",
     "type": "Method"
   },
   {
-    "desc": "Read data from the socket. Results are passed to the [callback function](#setCallback), which must be set to use this method",
+    "desc": "Read data from the socket.",
     "module": "hs.socket",
     "name": "read",
     "type": "Method"
@@ -8501,36 +8966,36 @@
     "type": "Method"
   },
   {
-    "desc": "Sets the read callback for the [`hs.socket`](#new) instance. Must be set to read data from the socket",
+    "desc": "Sets the read callback for the socket.",
     "module": "hs.socket",
     "name": "setCallback",
     "type": "Method"
   },
   {
-    "desc": "Sets the timeout for the socket operations. If the timeout value is negative, the operations will not use a timeout, which is the default",
+    "desc": "Sets the timeout for the socket operations.",
     "module": "hs.socket",
     "name": "setTimeout",
     "type": "Method"
   },
   {
-    "desc": "Secures the socket with TLS. The socket will disconnect immediately if TLS negotiation fails",
+    "desc": "Secures the socket with TLS.",
     "module": "hs.socket",
     "name": "startTLS",
     "type": "Method"
   },
   {
-    "desc": "Write data to the socket",
+    "desc": "Write data to the socket.",
     "module": "hs.socket",
     "name": "write",
     "type": "Method"
   },
   {
-    "desc": "Talk to custom protocols using asynchronous UDP sockets",
+    "desc": "Talk to custom protocols using asynchronous UDP sockets.",
     "name": "hs.socket.udp",
     "type": "Module"
   },
   {
-    "desc": "Timeout for the socket operations, in seconds. New [`hs.socket.udp`](#new) objects will be created with this timeout value, but can individually change it with the [`setTimeout`](#setTimeout) method",
+    "desc": "Timeout for the socket operations, in seconds.",
     "module": "hs.socket.udp",
     "name": "timeout",
     "type": "Variable"
@@ -8542,73 +9007,73 @@
     "type": "Function"
   },
   {
-    "desc": "Creates an unconnected asynchronous UDP socket object",
+    "desc": "Creates an unconnected asynchronous UDP socket object.",
     "module": "hs.socket.udp",
     "name": "new",
     "type": "Constructor"
   },
   {
-    "desc": "Creates and binds an [`hs.socket.udp`](#new) instance to a port for listening",
+    "desc": "Creates a UDP socket, and binds it to a port for listening.",
     "module": "hs.socket.udp",
     "name": "server",
     "type": "Constructor"
   },
   {
-    "desc": "Enables broadcasting on the underlying socket",
+    "desc": "Enables broadcasting on the underlying socket.",
     "module": "hs.socket.udp",
     "name": "broadcast",
     "type": "Method"
   },
   {
-    "desc": "Immediately closes the underlying socket, freeing the [`hs.socket.udp`](#new) instance for reuse. Any pending send operations are discarded",
+    "desc": "Immediately closes the socket, freeing it for reuse. Any pending send operations are discarded.",
     "module": "hs.socket.udp",
     "name": "close",
     "type": "Method"
   },
   {
-    "desc": "Returns the closed status of the [`hs.socket.udp`](#new) instance",
+    "desc": "Returns the closed status of the socket.",
     "module": "hs.socket.udp",
     "name": "closed",
     "type": "Method"
   },
   {
-    "desc": "Connects an unconnected [`hs.socket.udp`](#new) instance",
+    "desc": "Connects an unconnected socket.",
     "module": "hs.socket.udp",
     "name": "connect",
     "type": "Method"
   },
   {
-    "desc": "Returns the connection status of the [`hs.socket.udp`](#new) instance",
+    "desc": "Returns the connection status of the socket.",
     "module": "hs.socket.udp",
     "name": "connected",
     "type": "Method"
   },
   {
-    "desc": "Enables or disables IPv4 or IPv6 on the underlying socket. By default, both are enabled",
+    "desc": "Enables or disables IPv4 or IPv6 on the underlying socket. By default, both are enabled.",
     "module": "hs.socket.udp",
     "name": "enableIPv",
     "type": "Method"
   },
   {
-    "desc": "Returns information on the [`hs.socket.udp`](#new) instance",
+    "desc": "Returns information about the socket.",
     "module": "hs.socket.udp",
     "name": "info",
     "type": "Method"
   },
   {
-    "desc": "Binds an unconnected [`hs.socket.udp`](#new) instance to a port for listening",
+    "desc": "Binds an unconnected socket to a port for listening.",
     "module": "hs.socket.udp",
     "name": "listen",
     "type": "Method"
   },
   {
-    "desc": "Suspends reading of packets from the socket. Call one of the receive methods to resume",
+    "desc": "Suspends reading of packets from the socket.",
     "module": "hs.socket.udp",
     "name": "pause",
     "type": "Method"
   },
   {
-    "desc": "Sets the preferred IP version: IPv4, IPv6, or neutral (first to resolve)",
+    "desc": "Sets the preferred IP version: IPv4, IPv6, or neutral (first to resolve).",
     "module": "hs.socket.udp",
     "name": "preferIPv",
     "type": "Method"
@@ -8626,43 +9091,43 @@
     "type": "Method"
   },
   {
-    "desc": "Reads packets from the socket as they arrive. Results are passed to the [callback function](#setCallback), which must be set to use this method",
+    "desc": "Reads packets from the socket as they arrive.",
     "module": "hs.socket.udp",
     "name": "receive",
     "type": "Method"
   },
   {
-    "desc": "Reads a single packet from the socket. Results are passed to the [callback function](#setCallback), which must be set to use this method",
+    "desc": "Reads a single packet from the socket.",
     "module": "hs.socket.udp",
     "name": "receiveOne",
     "type": "Method"
   },
   {
-    "desc": "Enables port reuse on the underlying socket",
+    "desc": "Enables port reuse on the socket.",
     "module": "hs.socket.udp",
     "name": "reusePort",
     "type": "Method"
   },
   {
-    "desc": "Sends a packet to the destination address",
+    "desc": "Sends a packet to the destination address.",
     "module": "hs.socket.udp",
     "name": "send",
     "type": "Method"
   },
   {
-    "desc": "Sets the maximum size of the buffer that will be allocated for receive operations",
+    "desc": "Sets the maximum size of the buffer that will be allocated for receive operations.",
     "module": "hs.socket.udp",
     "name": "setBufferSize",
     "type": "Method"
   },
   {
-    "desc": "Sets the read callback for the [`hs.socket.udp`](#new) instance. Must be set to read data from the socket",
+    "desc": "Sets the read callback for the socket.",
     "module": "hs.socket.udp",
     "name": "setCallback",
     "type": "Method"
   },
   {
-    "desc": "Sets the timeout for the socket operations. If the timeout value is negative, the operations will not use a timeout, which is the default",
+    "desc": "Sets the timeout for the socket operations.",
     "module": "hs.socket.udp",
     "name": "setTimeout",
     "type": "Method"
@@ -8793,9 +9258,159 @@
     "type": "Method"
   },
   {
-    "desc": "Controls for macOS Spaces. Currenly only used by `hs.spaces.watcher`. ",
+    "desc": "This module provides some basic functions for controlling macOS Spaces.",
     "name": "hs.spaces",
     "type": "Module"
+  },
+  {
+    "desc": "Specifies how long to delay before performing the accessibility actions for [hs.spaces.gotoSpace](#gotoSpace) and [hs.spaces.removeSpace](#removeSpace)",
+    "module": "hs.spaces",
+    "name": "MCwaitTime",
+    "type": "Variable"
+  },
+  {
+    "desc": "Returns the currently visible (active) space for the specified screen.",
+    "module": "hs.spaces",
+    "name": "activeSpaceOnScreen",
+    "type": "Function"
+  },
+  {
+    "desc": "Returns a key-value table specifying the active spaces for all screens.",
+    "module": "hs.spaces",
+    "name": "activeSpaces",
+    "type": "Function"
+  },
+  {
+    "desc": "Adds a new space on the specified screen",
+    "module": "hs.spaces",
+    "name": "addSpaceToScreen",
+    "type": "Function"
+  },
+  {
+    "desc": "Returns a Kay-Value table containing the IDs of all spaces for all screens.",
+    "module": "hs.spaces",
+    "name": "allSpaces",
+    "type": "Function"
+  },
+  {
+    "desc": "Opens the Mission Control display",
+    "module": "hs.spaces",
+    "name": "closeMissionControl",
+    "type": "Function"
+  },
+  {
+    "desc": "Returns a table containing information about the managed display spaces",
+    "module": "hs.spaces",
+    "name": "data_managedDisplaySpaces",
+    "type": "Function"
+  },
+  {
+    "desc": "Generate a table containing the results of `hs.axuielement.buildTree` on the Mission Control Accessibility group of the Dock.",
+    "module": "hs.spaces",
+    "name": "data_missionControlAXUIElementData",
+    "type": "Function"
+  },
+  {
+    "desc": "Returns the space ID of the currently focused space",
+    "module": "hs.spaces",
+    "name": "focusedSpace",
+    "type": "Function"
+  },
+  {
+    "desc": "Change to the specified space.",
+    "module": "hs.spaces",
+    "name": "gotoSpace",
+    "type": "Function"
+  },
+  {
+    "desc": "Returns a table containing the space names as they appear in Mission Control associated with their space ID. This is provided for informational purposes only -- all of the functions of this module use the spaceID to insure accuracy.",
+    "module": "hs.spaces",
+    "name": "missionControlSpaceNames",
+    "type": "Function"
+  },
+  {
+    "desc": "Moves the window with the specified windowID to the space specified by spaceID.",
+    "module": "hs.spaces",
+    "name": "moveWindowToSpace",
+    "type": "Function"
+  },
+  {
+    "desc": "Opens the Mission Control display",
+    "module": "hs.spaces",
+    "name": "openMissionControl",
+    "type": "Function"
+  },
+  {
+    "desc": "Removes the specified space.",
+    "module": "hs.spaces",
+    "name": "removeSpace",
+    "type": "Function"
+  },
+  {
+    "desc": "Determine if the user has enabled the \"Displays Have Separate Spaces\" option within Mission Control.",
+    "module": "hs.spaces",
+    "name": "screensHaveSeparateSpaces",
+    "type": "Function"
+  },
+  {
+    "desc": "Sets the initial value for [hs.spaces.MCwaitTime](#MCwaitTime) to be set to when this module first loads.",
+    "module": "hs.spaces",
+    "name": "setDefaultMCwaitTime",
+    "type": "Function"
+  },
+  {
+    "desc": "Returns the screen UUID for the screen that the specified space is on.",
+    "module": "hs.spaces",
+    "name": "spaceDisplay",
+    "type": "Function"
+  },
+  {
+    "desc": "Returns a table containing the IDs of the spaces for the specified screen in their current order.",
+    "module": "hs.spaces",
+    "name": "spacesForScreen",
+    "type": "Function"
+  },
+  {
+    "desc": "Returns a string indicating whether the space is a user space or a full screen/tiled application space.",
+    "module": "hs.spaces",
+    "name": "spaceType",
+    "type": "Function"
+  },
+  {
+    "desc": "Toggles the current applications Exposé display",
+    "module": "hs.spaces",
+    "name": "toggleAppExpose",
+    "type": "Function"
+  },
+  {
+    "desc": "Toggles the Launch Pad display.",
+    "module": "hs.spaces",
+    "name": "toggleLaunchPad",
+    "type": "Function"
+  },
+  {
+    "desc": "Toggles the Mission Control display",
+    "module": "hs.spaces",
+    "name": "toggleMissionControl",
+    "type": "Function"
+  },
+  {
+    "desc": "Toggles moving all windows on/off screen to display the desktop underneath.",
+    "module": "hs.spaces",
+    "name": "toggleShowDesktop",
+    "type": "Function"
+  },
+  {
+    "desc": "Returns a table containing the window IDs of *all* windows on the specified space",
+    "module": "hs.spaces",
+    "name": "windowsForSpace",
+    "type": "Function"
+  },
+  {
+    "desc": "Returns a table containing the space IDs for all spaces that the specified window is on.",
+    "module": "hs.spaces",
+    "name": "windowSpaces",
+    "type": "Function"
   },
   {
     "desc": "Watches for the current Space being changed",
@@ -9135,6 +9750,12 @@
     "type": "Function"
   },
   {
+    "desc": "Gets the artwork URL of the current track",
+    "module": "hs.spotify",
+    "name": "getCurrentTrackArtworkURL",
+    "type": "Function"
+  },
+  {
     "desc": "Gets the id of the current track",
     "module": "hs.spotify",
     "name": "getCurrentTrackId",
@@ -9425,7 +10046,7 @@
     "type": "Module"
   },
   {
-    "desc": "Configure/control an Elgato Stream Deck",
+    "desc": "Configure/control an Elgato Stream Deck.",
     "name": "hs.streamdeck",
     "type": "Module"
   },
@@ -9454,51 +10075,75 @@
     "type": "Function"
   },
   {
-    "desc": "Sets/clears the button callback function for a deck",
+    "desc": "Sets/clears the button callback function for a Stream Deck device",
     "module": "hs.streamdeck",
     "name": "buttonCallback",
     "type": "Method"
   },
   {
-    "desc": "Gets the layout of buttons the device has",
+    "desc": "Gets the layout of buttons a Stream Deck device has",
     "module": "hs.streamdeck",
     "name": "buttonLayout",
     "type": "Method"
   },
   {
-    "desc": "Gets the firmware version of a deck",
+    "desc": "Sets/clears the knob/encoder callback function for a Stream Deck Plus.",
+    "module": "hs.streamdeck",
+    "name": "encoderCallback",
+    "type": "Method"
+  },
+  {
+    "desc": "Gets the firmware version of a Stream Deck device",
     "module": "hs.streamdeck",
     "name": "firmwareVersion",
     "type": "Method"
   },
   {
-    "desc": "Resets a deck",
+    "desc": "Gets the width and height of the buttons in pixels",
+    "module": "hs.streamdeck",
+    "name": "imageSize",
+    "type": "Method"
+  },
+  {
+    "desc": "Resets a Stream Deck device",
     "module": "hs.streamdeck",
     "name": "reset",
     "type": "Method"
   },
   {
-    "desc": "Gets the serial number of a deck",
+    "desc": "Sets/clears the screen callback function for a Stream Deck Plus's touch screen (above the encoder knobs).",
+    "module": "hs.streamdeck",
+    "name": "screenCallback",
+    "type": "Method"
+  },
+  {
+    "desc": "Gets the serial number of a Stream Deck device",
     "module": "hs.streamdeck",
     "name": "serialNumber",
     "type": "Method"
   },
   {
-    "desc": "Sets the brightness of a deck",
+    "desc": "Sets the brightness of a Stream Deck device",
     "module": "hs.streamdeck",
     "name": "setBrightness",
     "type": "Method"
   },
   {
-    "desc": "Sets a button on the deck to the specified color",
+    "desc": "Sets a button on the Stream Deck device to the specified color",
     "module": "hs.streamdeck",
     "name": "setButtonColor",
     "type": "Method"
   },
   {
-    "desc": "Sets the image of a button on the deck",
+    "desc": "Sets the image of a button on the Stream Deck device",
     "module": "hs.streamdeck",
     "name": "setButtonImage",
+    "type": "Method"
+  },
+  {
+    "desc": "Sets the image of the screen on the Stream Deck device",
+    "module": "hs.streamdeck",
+    "name": "setScreenImage",
     "type": "Method"
   },
   {
@@ -9621,7 +10266,7 @@
     "type": "Method"
   },
   {
-    "desc": "Returns the internal numerical representation of the characters in the `hs.styledtext` object specified by the given indicies.  Mimics the Lua `string.byte` function.",
+    "desc": "Returns the internal numerical representation of the characters in the `hs.styledtext` object specified by the given indices.  Mimics the Lua `string.byte` function.",
     "module": "hs.styledtext",
     "name": "byte",
     "type": "Method"
@@ -9639,7 +10284,7 @@
     "type": "Method"
   },
   {
-    "desc": "Returns the indicies of the first occurrence of the specified pattern in the text of the `hs.styledtext` object.  Mimics the Lua `string.find` function.",
+    "desc": "Returns the indices of the first occurrence of the specified pattern in the text of the `hs.styledtext` object.  Mimics the Lua `string.find` function.",
     "module": "hs.styledtext",
     "name": "find",
     "type": "Method"
@@ -9705,7 +10350,7 @@
     "type": "Method"
   },
   {
-    "desc": "Returns a substring, including the style attributes, specified by the given indicies from the `hs.styledtext` object.  Mimics the Lua `string.sub` function.",
+    "desc": "Returns a substring, including the style attributes, specified by the given indices from the `hs.styledtext` object.  Mimics the Lua `string.sub` function.",
     "module": "hs.styledtext",
     "name": "sub",
     "type": "Method"
@@ -10291,6 +10936,12 @@
     "type": "Variable"
   },
   {
+    "desc": "A function that should handle mailto: URL events",
+    "module": "hs.urlevent",
+    "name": "mailtoCallback",
+    "type": "Variable"
+  },
+  {
     "desc": "Registers a callback for a hammerspoon:// URL event",
     "module": "hs.urlevent",
     "name": "bind",
@@ -10372,7 +11023,7 @@
     "type": "Module"
   },
   {
-    "desc": "A collection of UTF-8 characters already converted from codepoint and available as convient key-value pairs.  UTF-8 printable versions of common Apple and OS X special keys are predefined and others can be added with `hs.utf8.registerCodepoint(label, codepoint)` for your own use.",
+    "desc": "A collection of UTF-8 characters already converted from codepoint and available as convenient key-value pairs.  UTF-8 printable versions of common Apple and OS X special keys are predefined and others can be added with `hs.utf8.registerCodepoint(label, codepoint)` for your own use.",
     "module": "hs.utf8",
     "name": "registeredKeys",
     "type": "Variable"
@@ -10485,7 +11136,7 @@
     "type": "Function"
   },
   {
-    "desc": "Increases the palyer volume",
+    "desc": "Increases the player volume",
     "module": "hs.vox",
     "name": "increaseVolume",
     "type": "Function"
@@ -10566,6 +11217,12 @@
     "module": "hs.watchable",
     "name": "watch",
     "type": "Constructor"
+  },
+  {
+    "desc": "Get or set whether this watcher should be notified even when the new value is identical to the current value",
+    "module": "hs.watchable",
+    "name": "alwaysNotify",
+    "type": "Method"
   },
   {
     "desc": "Change or remove the callback function for the watchableObject.",
@@ -10860,7 +11517,7 @@
     "type": "Method"
   },
   {
-    "desc": "Returns a boolean value indicating whether or not the vebview is still loading content.",
+    "desc": "Returns a boolean value indicating whether or not the webview is still loading content.",
     "module": "hs.webview",
     "name": "loading",
     "type": "Method"
@@ -11248,6 +11905,12 @@
     "type": "Method"
   },
   {
+    "desc": "Get or set the toolbar's style.",
+    "module": "hs.webview.toolbar",
+    "name": "toolbarStyle",
+    "type": "Method"
+  },
+  {
     "desc": "Get or set whether or not the toolbar is currently visible in the window it is attached to.",
     "module": "hs.webview.toolbar",
     "name": "visible",
@@ -11488,6 +12151,12 @@
     "module": "hs.window",
     "name": "get",
     "type": "Constructor"
+  },
+  {
+    "desc": "Sets the frame of the window instantly using the three-step resize process with Enhanced UI management",
+    "module": "hs.window",
+    "name": "_setFrame",
+    "type": "Method"
   },
   {
     "desc": "Gets the `hs.application` object the window belongs to",
